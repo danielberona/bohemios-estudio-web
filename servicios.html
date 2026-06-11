@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicios y tarifas — Bohemio Estudio Arquitectura</title>
+<meta name="description" content="Tarifas reales de Bohemio Estudio: diseño de interiores por espacios y por m², y diseño arquitectónico en paquetes Básico, Medium y Premium.">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  .svc-block { padding: clamp(60px, 9vw, 120px) 0; }
+  .svc-block.alt { background: var(--cream-deep); }
+  .block-head { max-width: 60ch; margin-bottom: 3rem; }
+  .modality { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .modality-label {
+    font-family: var(--sans);
+    font-size: 0.74rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--terracotta-deep);
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1.8rem;
+  }
+  .modality-label::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+
+  /* tarjetas simples por espacio */
+  .space-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(1rem,2.5vw,1.6rem); }
+  .space-card {
+    background: var(--cream-card); border: 1px solid var(--hair-soft); border-radius: 5px;
+    padding: 2.2rem 2rem;
+  }
+  .space-card .sc-name { display: block; font-family: var(--serif); font-size: 1.5rem; color: var(--brown); line-height: 1.15; min-height: 2.3em; margin-bottom: 0.8rem; }
+  .space-card .sc-price { display: block; font-family: var(--serif); font-size: 2.2rem; font-weight: 300; color: var(--terracotta-deep); line-height: 1; }
+  .space-card .sc-price small { display: block; margin-top: 0.3rem; font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--brown-soft); text-transform: uppercase; }
+  @media (max-width: 760px) { .space-grid { grid-template-columns: 1fr; } }
+
+  /* m² : entregables + tabla */
+  .m2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  @media (max-width: 880px) { .m2-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+  .deliver h3 { font-size: 1.6rem; font-weight: 400; margin-bottom: 1.4rem; }
+  .deliver ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+  .deliver li { position: relative; padding-left: 1.5rem; color: var(--brown-soft); font-size: 0.98rem; }
+  .deliver li::before { content: "—"; position: absolute; left: 0; color: var(--terracotta); }
+
+  /* tabla de precios */
+  .ptable-card { background: var(--cream-card); border: 1px solid var(--hair-soft); border-radius: 5px; overflow: hidden; }
+  .ptable { width: 100%; border-collapse: collapse; }
+  .ptable caption {
+    text-align: left; padding: 1.4rem 1.6rem;
+    font-family: var(--serif); font-size: 1.4rem; color: var(--brown);
+    border-bottom: 1px solid var(--hair);
+  }
+  .ptable th, .ptable td { text-align: left; padding: 1.05rem 1.6rem; border-bottom: 1px solid var(--hair-soft); }
+  .ptable tbody tr:last-child td { border-bottom: 0; }
+  .ptable thead th {
+    font-family: var(--sans); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--terracotta-deep); background: rgba(193,123,90,0.06);
+  }
+  .ptable .area { font-family: var(--serif); font-size: 1.12rem; color: var(--brown); }
+  .ptable .cop { color: var(--brown); font-weight: 500; white-space: nowrap; }
+  .ptable .cop b { font-weight: 600; }
+  .ptable tbody tr:hover { background: rgba(193,123,90,0.04); }
+  .ptable .premium { color: var(--terracotta-deep); }
+  .note { font-size: 0.85rem; color: var(--brown-soft); margin-top: 1.2rem; }
+
+  @media (max-width: 560px) {
+    .ptable th, .ptable td { padding: 0.85rem 0.9rem; }
+    .ptable .area { font-size: 0.95rem; }
+    .ptable .cop { font-size: 0.9rem; }
+  }
+
+  /* paquetes arquitectónicos */
+  .arq-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(1rem,2.5vw,1.6rem); align-items: stretch; margin-bottom: 3rem; }
+  @media (max-width: 880px) { .arq-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-inner wrap" aria-label="Principal">
+    <a href="index.html" class="brand" aria-label="Bohemio Estudio Arquitectura — inicio">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="6.5" y="6.5" width="27" height="27" stroke="#4A3B30" stroke-width="1.3"/>
+        <path d="M20 11 L29 20 L20 29 L11 20 Z" fill="#C17B5A"/>
+        <path d="M20 16 L24 20 L20 24 L16 20 Z" fill="#F4EEE6"/>
+      </svg>
+      <span>
+        <span class="brand-name">Bohemio</span>
+        <span class="brand-sub">Estudio · Arquitectura</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="nosotras.html">Nosotras</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="portafolio.html">Portafolio</a></li>
+      <li><a href="proceso.html">Proceso</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li class="nav-cta"><a href="contacto.html" class="btn">Agenda una consulta</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div class="reveal">
+      <p class="eyebrow">Servicios y tarifas</p>
+      <h1 class="display-sm">Diseño a tu<br><em>medida</em>.</h1>
+    </div>
+    <p class="lead reveal d1">Trabajamos dos líneas: <strong>diseño de interiores</strong> y <strong>diseño arquitectónico</strong>. Elige según el alcance de tu proyecto — todas las tarifas están en pesos colombianos (COP).</p>
+  </div>
+</section>
+
+<!-- ============ DISEÑO DE INTERIOR ============ -->
+<section class="svc-block">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <p class="eyebrow">Línea 01</p>
+      <h2 class="section-title">Diseño de <em>interiores</em>.</h2>
+      <p class="lead" style="max-width:60ch; margin-top:1.2rem;">Para refrescar uno o varios ambientes, o para desarrollar un proyecto integral por metro cuadrado.</p>
+    </div>
+
+    <!-- Por espacios -->
+    <div class="modality reveal">
+      <p class="modality-label">Por espacio · ideal para ambientes puntuales</p>
+      <div class="space-grid">
+        <div class="space-card">
+          <span class="sc-name">Paquete 1 espacio</span>
+          <span class="sc-price">$400.000 <small>COP</small></span>
+        </div>
+        <div class="space-card">
+          <span class="sc-name">Paquete 2 espacios</span>
+          <span class="sc-price">$700.000 <small>COP</small></span>
+        </div>
+        <div class="space-card">
+          <span class="sc-name">Paquete 3 espacios</span>
+          <span class="sc-price">$1.000.000 <small>COP</small></span>
+        </div>
+      </div>
+      <p class="note">*No incluye costo de mobiliario ni de obra.</p>
+    </div>
+
+    <!-- Por m² -->
+    <div class="modality reveal">
+      <p class="modality-label">Proyecto integral · por metro cuadrado</p>
+      <div class="m2-grid">
+        <div class="deliver">
+          <h3>Qué incluye</h3>
+          <ul>
+            <li>Reunión inicial de definición del proyecto</li>
+            <li>Análisis del espacio y necesidades del cliente</li>
+            <li>Concepto general de diseño</li>
+            <li>Moodboard (colores, materiales, estilo)</li>
+            <li>Propuesta de distribución del mobiliario</li>
+            <li>Selección de materiales y acabados</li>
+            <li>Selección de mobiliario e iluminación</li>
+            <li>Diseño de elementos a medida (si aplica)</li>
+            <li>Renderizados 3D para visualización del proyecto</li>
+            <li>Ajustes según alcance del proyecto</li>
+            <li>Entrega en formato digital (PDF)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ptable-card">
+            <table class="ptable">
+              <caption>Diseño de interior · por m²</caption>
+              <thead>
+                <tr><th scope="col">Área</th><th scope="col">Valor</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="area">Menos de 60 m²</td><td class="cop"><b>$3.000.000</b> COP</td></tr>
+                <tr><td class="area">60 – 100 m²</td><td class="cop"><b>$5.000.000</b> COP</td></tr>
+                <tr><td class="area">100 – 140 m²</td><td class="cop"><b>$7.000.000</b> COP</td></tr>
+                <tr><td class="area">140 – 180 m²</td><td class="cop"><b>$9.000.000</b> COP</td></tr>
+                <tr><td class="area">180 – 240 m²</td><td class="cop"><b>$12.000.000</b> COP</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">*No incluye costo de mobiliario ni de obra.</p>
+          <a href="contacto.html" class="btn" style="margin-top:1.2rem;">Cotizar mi proyecto</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DISEÑO ARQUITECTÓNICO ============ -->
+<section class="svc-block alt">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <p class="eyebrow">Línea 02</p>
+      <h2 class="section-title">Diseño <em>arquitectónico</em>.</h2>
+      <p class="lead" style="max-width:60ch; margin-top:1.2rem;">Del esquema espacial a un proyecto listo para construir. Tres paquetes según el nivel de detalle que necesites.</p>
+    </div>
+
+    <div class="arq-grid">
+      <div class="price-card reveal">
+        <span class="price-badge">Paquete Básico</span>
+        <h3>Básico</h3>
+        <p class="price-desc">Para definir la organización espacial del proyecto antes de pasar a planos técnicos.</p>
+        <ul class="price-feats">
+          <li>Reunión inicial y levantamiento de requerimientos</li>
+          <li>Análisis del espacio / lote</li>
+          <li>Plantas arquitectónicas esquemáticas</li>
+          <li>Distribución con mobiliario referencial</li>
+          <li>Cotas generales y cuadro básico de áreas</li>
+          <li>Esquema de circulaciones</li>
+          <li>1 ajuste de distribución</li>
+          <li>Entrega en PDF</li>
+        </ul>
+      </div>
+      <div class="price-card feature reveal d1">
+        <span class="price-badge">Paquete Medium</span>
+        <h3>Medium</h3>
+        <p class="price-desc">Visualiza y entiende el proyecto en su totalidad para avanzar con ingenierías y presupuesto.</p>
+        <ul class="price-feats">
+          <li>Todo lo del paquete Básico, más:</li>
+          <li>Plantas arquitectónicas totalmente acotadas</li>
+          <li>Cortes arquitectónicos</li>
+          <li>Alzados / fachadas</li>
+          <li>Niveles y alturas</li>
+          <li>Cuadro de áreas definitivo</li>
+          <li>Hasta 2 ajustes</li>
+          <li>Entrega en PDF + DWG</li>
+        </ul>
+      </div>
+      <div class="price-card reveal d2">
+        <span class="price-badge">Paquete Premium</span>
+        <h3>Premium</h3>
+        <p class="price-desc">Proyecto listo para construcción, reduciendo errores, reprocesos y sobrecostos en obra.</p>
+        <ul class="price-feats">
+          <li>Todo lo del paquete Medium, más:</li>
+          <li>Planos estructurales completos (cimentación, columnas, vigas, placas/losas)</li>
+          <li>Detalles estructurales básicos</li>
+          <li>Coordinación arquitectura–estructura</li>
+          <li>Ajustes personalizados</li>
+          <li>Entrega completa en PDF + DWG</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ptable-card reveal">
+      <table class="ptable">
+        <caption>Diseño arquitectónico · por m²</caption>
+        <thead>
+          <tr>
+            <th scope="col">Área</th>
+            <th scope="col">Básico</th>
+            <th scope="col">Medium</th>
+            <th scope="col" class="premium">Premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="area">Menos de 60 m²</td><td class="cop">$1.140.000</td><td class="cop">$1.500.000</td><td class="cop premium">$2.400.000</td></tr>
+          <tr><td class="area">60 – 100 m²</td><td class="cop">$1.900.000</td><td class="cop">$2.500.000</td><td class="cop premium">$4.000.000</td></tr>
+          <tr><td class="area">100 – 140 m²</td><td class="cop">$2.660.000</td><td class="cop">$3.500.000</td><td class="cop premium">$5.600.000</td></tr>
+          <tr><td class="area">140 – 180 m²</td><td class="cop">$3.420.000</td><td class="cop">$4.500.000</td><td class="cop premium">$7.200.000</td></tr>
+          <tr><td class="area">180 – 240 m²</td><td class="cop">$4.560.000</td><td class="cop">$6.000.000</td><td class="cop premium">$9.600.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Valores en pesos colombianos (COP). Para áreas mayores a 240 m² o proyectos especiales, cotizamos a tu medida.</p>
+    <div style="margin-top:1.6rem;"><a href="contacto.html" class="btn">Agenda una consulta</a></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section-pad" style="padding-top:clamp(50px,8vw,90px);">
+  <div class="wrap" style="max-width:880px; margin:0 auto;">
+    <div class="reveal" style="margin-bottom:2rem;">
+      <p class="eyebrow centered" style="justify-content:center;">Preguntas frecuentes</p>
+      <h2 class="section-title text-center">Antes de <em>empezar</em>.</h2>
+    </div>
+    <div class="acc reveal d1" data-accordion>
+      <div class="acc-item open">
+        <button class="acc-head" type="button">¿Cómo es el primer contacto?<span class="ico"></span></button>
+        <div class="acc-body"><div class="acc-body-inner">Agendamos una conversación inicial por WhatsApp o videollamada para conocer tu espacio, tus tiempos y tu presupuesto. A partir de ahí te recomendamos la línea y el paquete ideal.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button">¿La tarifa incluye el mobiliario y la obra?<span class="ico"></span></button>
+        <div class="acc-body"><div class="acc-body-inner">No. Las tarifas corresponden al diseño. El mobiliario, los acabados y la ejecución de obra se cotizan aparte según lo que elijas; te acompañamos con la guía de compras y proveedores.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button">¿Trabajan en toda Colombia?<span class="ico"></span></button>
+        <div class="acc-body"><div class="acc-body-inner">Sí. El diseño lo desarrollamos de forma remota para cualquier ciudad. Para proyectos con obra coordinamos visitas según la ubicación.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button">¿Cuál es la diferencia entre diseño de interior y arquitectónico?<span class="ico"></span></button>
+        <div class="acc-body"><div class="acc-body-inner">El diseño de interior define ambientes, materiales, mobiliario e iluminación. El diseño arquitectónico resuelve la planimetría técnica del proyecto (plantas, cortes, fachadas y, en Premium, estructura) para construir.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" style="text-align:center; padding-top:0;">
+  <div class="wrap reveal">
+    <p class="eyebrow centered">¿Empezamos?</p>
+    <h2 class="section-title mx-auto" style="max-width:18ch;">Tu espacio merece sentirse <em>tuyo</em>.</h2>
+    <div style="margin-top:2.2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="contacto.html" class="btn">Agenda una consulta</a>
+      <a href="portafolio.html" class="btn-outline btn">Ver portafolio</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="footer-cta-title">Hablemos de tu <em>próximo espacio</em>.</p>
+        <a href="contacto.html" class="link-arrow" style="color:var(--cream); border-color:var(--terracotta-soft);">Escríbenos</a>
+      </div>
+      <div class="footer-col">
+        <h4>Navega</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotras.html">Nosotras</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="portafolio.html">Portafolio</a></li>
+          <li><a href="proceso.html">Proceso</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <ul>
+          <li><a href="https://instagram.com/bohemiostudiodearquitectura" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://wa.me/573000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://biolink.site/Biografia-bohemio" target="_blank" rel="noopener">Biolink</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Bohemio Estudio Arquitectura · Colombia</span>
+      <span>Creamos espacios que conectan ✦</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573000000000?text=Hola%20Bohemio%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

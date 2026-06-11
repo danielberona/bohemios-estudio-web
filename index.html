@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bohemio Estudio Arquitectura — Diseño de interiores en Colombia</title>
+<meta name="description" content="Estudio de diseño de interiores en Colombia. Creamos espacios que conectan: cálidos, sofisticados y hechos a tu medida.">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: stretch;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem var(--gutter) 4rem;
+  }
+  .hero-text .display { margin-bottom: 1.8rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.4rem; align-items: center; }
+  .hero-media { position: relative; }
+  .hero-media .ph { position: absolute; inset: 0; }
+  .hero-loc {
+    position: absolute;
+    left: 0; bottom: 0;
+    z-index: 3;
+    margin: 0 0 0 calc(-1 * var(--gutter));
+    background: var(--cream);
+    padding: 1.2rem 1.8rem 1.2rem var(--gutter);
+    border-top-right-radius: 4px;
+    display: none;
+  }
+  @media (min-width: 921px) {
+    .hero-loc { display: block; }
+  }
+  .hero-loc .tag { display: block; }
+  .hero-loc strong { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--brown); }
+
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-media { height: 62vh; order: -1; }
+    .hero-media .ph { position: relative; }
+    .hero-text { padding: 7rem var(--gutter) 3.5rem; }
+  }
+
+  /* ---------- Marquee de valores ---------- */
+  .ribbon {
+    background: var(--brown);
+    color: var(--cream);
+    padding: 1.3rem 0;
+    overflow: hidden;
+  }
+  .ribbon-track {
+    display: flex;
+    gap: 3.5rem;
+    white-space: nowrap;
+    animation: marquee 32s linear infinite;
+    width: max-content;
+  }
+  .ribbon-track span {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 3.5rem;
+    color: var(--cream);
+    opacity: 0.92;
+  }
+  .ribbon-track span::after { content: "✦"; color: var(--terracotta-soft); font-style: normal; font-size: 0.8rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
+
+  /* ---------- Intro ---------- */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .intro-media { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .intro-media .ph:first-child { aspect-ratio: 3/4.4; margin-top: 2.6rem; border-radius: 3px; }
+  .intro-media .ph:last-child { aspect-ratio: 3/4.4; border-radius: 3px; }
+  .stat-row { display: flex; gap: 2.6rem; margin-top: 2.6rem; flex-wrap: wrap; }
+  .stat { }
+  .stat .num { font-family: var(--serif); font-size: 2.8rem; font-weight: 300; color: var(--terracotta); line-height: 1; }
+  .stat .lbl { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown-soft); margin-top: 0.4rem; }
+  @media (max-width: 820px) { .intro-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Proyectos destacados ---------- */
+  .proj-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 3.5rem; flex-wrap: wrap; }
+  .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); }
+  .proj-card { display: block; group: card; }
+  .proj-card .ph { aspect-ratio: 4/3.1; border-radius: 3px; transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
+  .proj-card:hover .ph { transform: translateY(-6px); }
+  .proj-card.tall .ph { aspect-ratio: 4/5; }
+  .proj-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 1.1rem; gap: 1rem; }
+  .proj-meta h3 { font-size: 1.7rem; font-weight: 500; }
+  .proj-meta .tag { white-space: nowrap; }
+  .proj-grid .offset { margin-top: clamp(0px, 6vw, 5rem); }
+  @media (max-width: 720px) {
+    .proj-grid { grid-template-columns: 1fr; }
+    .proj-grid .offset { margin-top: 0; }
+  }
+
+  /* ---------- Servicios teaser ---------- */
+  .svc-strip { background: var(--cream-deep); }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .svc-cell { padding: 2.6rem 2rem; border-left: 1px solid var(--hair); }
+  .svc-cell:first-child { border-left: 0; padding-left: 0; }
+  .svc-cell .n { font-family: var(--serif); font-style: italic; color: var(--terracotta); font-size: 1.3rem; }
+  .svc-cell h3 { font-size: 1.5rem; font-weight: 500; margin: 0.8rem 0 0.7rem; }
+  .svc-cell p { margin: 0; font-size: 0.96rem; }
+  @media (max-width: 760px) {
+    .svc-grid { grid-template-columns: 1fr; }
+    .svc-cell { border-left: 0; border-top: 1px solid var(--hair); padding: 2rem 0; }
+    .svc-cell:first-child { border-top: 0; }
+  }
+
+  /* ---------- Testimonios ---------- */
+  .testi { background: var(--brown); color: var(--cream); }
+  .testi .eyebrow { color: var(--terracotta-soft); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .testi-card {
+    background: rgba(244,238,230,0.05);
+    border: 1px solid rgba(244,238,230,0.14);
+    border-radius: 4px;
+    padding: 2.4rem 2rem 2rem;
+  }
+  .testi-card .quote { font-family: var(--serif); font-size: 1.45rem; line-height: 1.35; font-weight: 300; color: var(--cream); }
+  .testi-card .quote::before { content: "“"; color: var(--terracotta-soft); font-size: 2.6rem; line-height: 0; vertical-align: -0.35em; margin-right: 0.1em; }
+  .testi-who { display: flex; align-items: center; gap: 0.9rem; margin-top: 1.8rem; }
+  .testi-who .av { width: 42px; height: 42px; border-radius: 50%; background: var(--terracotta); flex: 0 0 auto; display:flex; align-items:center; justify-content:center; font-family: var(--serif); color: var(--cream); font-size: 1.1rem; }
+  .testi-who .nm { font-size: 0.95rem; font-weight: 500; color: var(--cream); }
+  .testi-who .ro { font-size: 0.8rem; opacity: 0.6; }
+  @media (max-width: 820px) { .testi-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- CTA banda ---------- */
+  .cta-band { text-align: center; }
+  .cta-band h2 { margin-bottom: 1.4rem; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <nav class="nav-inner wrap" aria-label="Principal">
+    <a href="index.html" class="brand" aria-label="Bohemio Estudio Arquitectura — inicio">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="6.5" y="6.5" width="27" height="27" stroke="#4A3B30" stroke-width="1.3"/>
+        <path d="M20 11 L29 20 L20 29 L11 20 Z" fill="#C17B5A"/>
+        <path d="M20 16 L24 20 L20 24 L16 20 Z" fill="#F4EEE6"/>
+      </svg>
+      <span>
+        <span class="brand-name">Bohemio</span>
+        <span class="brand-sub">Estudio · Arquitectura</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="nosotras.html">Nosotras</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="portafolio.html">Portafolio</a></li>
+      <li><a href="proceso.html">Proceso</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li class="nav-cta"><a href="contacto.html" class="btn">Agenda una consulta</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow reveal">Estudio de diseño de interiores · Colombia</p>
+    <h1 class="display reveal d1">Creamos<br>espacios que<br><em>conectan.</em></h1>
+    <p class="lead reveal d2">Guiamos y construimos tus sueños — interiores cálidos, sofisticados y hechos a tu medida.</p>
+    <div class="hero-actions reveal d3">
+      <a href="contacto.html" class="btn">Agenda una consulta
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="portafolio.html" class="link-arrow">Ver portafolio</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <div class="ph has-img" data-label="render · sala principal"><img src="images/cocina-olivo.jpg" alt="Cocina con isla de mármol blanco y escalera flotante en madera sobre muro olivo"></div>
+    <div class="hero-loc">
+      <span class="tag">Diseño · Obra · Acompañamiento</span>
+      <strong>Hecho en Colombia 🇨🇴</strong>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    <span>Interiorismo</span><span>Remodelación</span><span>Asesoría de color</span><span>Mobiliario a medida</span><span>Moodboards</span><span>Iluminación</span>
+    <span>Interiorismo</span><span>Remodelación</span><span>Asesoría de color</span><span>Mobiliario a medida</span><span>Moodboards</span><span>Iluminación</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="section-pad">
+  <div class="wrap intro-grid">
+    <div class="intro-media reveal">
+      <div class="ph has-img" data-label="render · detalle"><img src="images/escalera-almendro.jpg" alt="Detalle de escalera con muro de concreto y ramas en flor"></div>
+      <div class="ph has-img" data-label="foto · ambiente"><img src="images/patio-celosia.jpg" alt="Patio interior con celosía y comedor exterior"></div>
+    </div>
+    <div class="reveal d1">
+      <p class="eyebrow">El estudio</p>
+      <h2 class="section-title">Diseño que nace de <em>escuchar</em> cómo quieres vivir.</h2>
+      <p class="lead" style="max-width:54ch; margin-top:1.6rem;">Bohemio es un estudio dirigido por dos arquitectas que combinan rigor técnico y sensibilidad estética. Transformamos espacios en hogares con alma — donde cada textura, cada luz y cada material cuenta una historia tuya.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">+80</div><div class="lbl">Proyectos<br>realizados</div></div>
+        <div class="stat"><div class="num">9</div><div class="lbl">Años de<br>experiencia</div></div>
+        <div class="stat"><div class="num">100%</div><div class="lbl">Acompañamiento<br>cercano</div></div>
+      </div>
+      <div style="margin-top:2.6rem;"><a href="nosotras.html" class="link-arrow">Conoce a Daniela y Sorilda</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS DESTACADOS -->
+<section class="section-pad" style="padding-top:0;">
+  <div class="wrap">
+    <div class="proj-head reveal">
+      <div>
+        <p class="eyebrow">Portafolio seleccionado</p>
+        <h2 class="section-title">Proyectos que <em>respiran</em>.</h2>
+      </div>
+      <a href="portafolio.html" class="link-arrow">Ver todos los proyectos</a>
+    </div>
+    <div class="proj-grid">
+      <a href="portafolio.html" class="proj-card tall reveal">
+        <div class="ph has-img" data-label="proyecto"><img src="images/sala-escultorica.jpg" alt="Sala con escalera escultórica flotante y piso de mármol"></div>
+        <div class="proj-meta"><h3>Sala Escultórica</h3><span class="tag">Sala</span></div>
+      </a>
+      <a href="portafolio.html" class="proj-card offset reveal d1">
+        <div class="ph has-img" data-label="proyecto"><img src="images/barra-travertino.jpg" alt="Barra en mármol travertino frente a patio interior iluminado"></div>
+        <div class="proj-meta"><h3>Barra Travertino</h3><span class="tag">Cocina</span></div>
+      </a>
+      <a href="portafolio.html" class="proj-card offset reveal d1">
+        <div class="ph has-img" data-label="proyecto"><img src="images/comedor-espejos.jpg" alt="Comedor con mesa de mármol, sillas verde salvia y muro de espejos"></div>
+        <div class="proj-meta"><h3>Comedor Espejos</h3><span class="tag">Comedor</span></div>
+      </a>
+      <a href="portafolio.html" class="proj-card tall reveal">
+        <div class="ph has-img" data-label="proyecto"><img src="images/espacio-abierto.jpg" alt="Espacio abierto con mármol, comedor y sala integrados"></div>
+        <div class="proj-meta"><h3>Espacio Abierto</h3><span class="tag">Sala</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS TEASER -->
+<section class="svc-strip section-pad">
+  <div class="wrap">
+    <div class="proj-head reveal">
+      <div>
+        <p class="eyebrow">Cómo te acompañamos</p>
+        <h2 class="section-title">Tres formas de <em>empezar</em>.</h2>
+      </div>
+      <a href="servicios.html" class="link-arrow">Ver servicios y tarifas</a>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-cell reveal">
+        <span class="n">01</span>
+        <h3>Asesoría exprés</h3>
+        <p class="muted">Una sesión para resolver dudas de color, distribución y materiales con dirección profesional clara.</p>
+      </div>
+      <div class="svc-cell reveal d1">
+        <span class="n">02</span>
+        <h3>Diseño de interiores</h3>
+        <p class="muted">Proyecto completo: planos, renders, moodboards y selección de mobiliario y acabados.</p>
+      </div>
+      <div class="svc-cell reveal d2">
+        <span class="n">03</span>
+        <h3>Diseño + Obra</h3>
+        <p class="muted">Diseñamos y ejecutamos. Coordinamos la obra de principio a fin para que tú solo disfrutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testi section-pad">
+  <div class="wrap">
+    <p class="eyebrow centered text-center reveal" style="justify-content:center;">Lo que dicen nuestras clientas</p>
+    <h2 class="section-title text-center reveal d1" style="color:var(--cream);">Confianza que se vuelve <em>hogar</em>.</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p class="quote">Entendieron exactamente lo que soñaba antes de que yo supiera explicarlo. El resultado superó todo.</p>
+        <div class="testi-who"><div class="av">V</div><div><div class="nm">Valentina R.</div><div class="ro">Apartamento · Medellín</div></div></div>
+      </div>
+      <div class="testi-card reveal d1">
+        <p class="quote">Profesionalismo y calidez en partes iguales. Cada decisión tuvo sentido y se sintió muy mía.</p>
+        <div class="testi-who"><div class="av">C</div><div><div class="nm">Carolina M.</div><div class="ro">Casa · Bogotá</div></div></div>
+      </div>
+      <div class="testi-card reveal d2">
+        <p class="quote">Transformaron mi local en un espacio que la gente fotografía. La inversión valió cada peso.</p>
+        <div class="testi-who"><div class="av">J</div><div><div class="nm">Juliana T.</div><div class="ro">Café · Cartagena</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-pad cta-band">
+  <div class="wrap reveal">
+    <p class="eyebrow centered">¿Listas para empezar?</p>
+    <h2 class="section-title mx-auto" style="max-width:18ch;">Tu espacio merece sentirse <em>tuyo</em>.</h2>
+    <div style="margin-top:2.2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="contacto.html" class="btn">Agenda una consulta</a>
+      <a href="https://biolink.site/Biografia-bohemio" target="_blank" rel="noopener" class="btn-outline btn">Nuestro biolink</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="footer-cta-title">Hablemos de tu <em>próximo espacio</em>.</p>
+        <a href="contacto.html" class="link-arrow" style="color:var(--cream); border-color:var(--terracotta-soft);">Escríbenos</a>
+      </div>
+      <div class="footer-col">
+        <h4>Navega</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotras.html">Nosotras</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="portafolio.html">Portafolio</a></li>
+          <li><a href="proceso.html">Proceso</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <ul>
+          <li><a href="https://instagram.com/bohemiostudiodearquitectura" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://wa.me/573000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://biolink.site/Biografia-bohemio" target="_blank" rel="noopener">Biolink</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Bohemio Estudio Arquitectura · Colombia</span>
+      <span>Creamos espacios que conectan ✦</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a class="wa-float" href="https://wa.me/573000000000?text=Hola%20Bohemio%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
